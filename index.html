@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yashas Patil O B | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Yashas Patil O B, 3rd Semester B.Tech ISE student, covering Activities 1-6 and learning goals.">
+  <style>
+    :root {
+      --navy: #12263f;
+      --blue: #1d5fa8;
+      --blue-dark: #174a85;
+      --teal: #0e7c86;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+    a { color: var(--blue); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #f2a900;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .skip-link {
+      position: absolute; left: -999px; top: 8px;
+      background: #fff; color: var(--navy); padding: 8px 14px; border-radius: 6px; z-index: 200;
+    }
+    .skip-link:focus { left: 8px; }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy);
+      box-shadow: 0 2px 8px rgba(0,0,0,.18);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.05rem; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a {
+      display: block; color: #e4ecf5; text-decoration: none;
+      padding: 6px 12px; border-radius: 6px; font-size: .95rem;
+    }
+    nav a:hover { background: rgba(255,255,255,.14); color: #fff; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1d4673 100%);
+      color: #fff; padding: 84px 20px 90px;
+    }
+    .hero-inner { max-width: 1080px; margin: 0 auto; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; color: #9fd3d8; margin: 0 0 10px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 14px; }
+    .hero p.lead { max-width: 680px; font-size: 1.12rem; color: #dbe6f2; margin: 0 0 28px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 8px;
+      font-weight: 600; text-decoration: none; border: 2px solid transparent;
+    }
+    .btn-primary { background: #fff; color: var(--navy); }
+    .btn-primary:hover { background: #e4ecf5; }
+    .btn-outline { border-color: #fff; color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,.14); }
+    .btn-solid { background: var(--blue); color: #fff; }
+    .btn-solid:hover { background: var(--blue-dark); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 64px 0 8px; }
+    section h2 {
+      font-size: 1.8rem; color: var(--navy); margin: 0 0 8px;
+    }
+    section h2::after {
+      content: ""; display: block; width: 56px; height: 4px; border-radius: 2px;
+      background: var(--teal); margin-top: 8px;
+    }
+    .section-intro { color: var(--muted); margin: 14px 0 26px; max-width: 720px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      box-shadow: 0 1px 3px rgba(18,38,63,.06);
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .tag {
+      display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; color: var(--teal);
+      background: #e3f3f4; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .activity h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--navy); }
+    .activity p { margin: 0 0 14px; color: var(--text); }
+    .activity .link-btn {
+      display: inline-block; margin-top: auto; font-weight: 600; text-decoration: none;
+      color: var(--blue); border: 2px solid var(--blue); padding: 7px 16px; border-radius: 8px;
+    }
+    .activity .link-btn:hover { background: var(--blue); color: #fff; }
+    .activity { display: flex; flex-direction: column; }
+
+    .skill-group h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--navy); }
+    .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .chips li {
+      background: #eaf1fa; color: var(--navy); border: 1px solid #c9daef;
+      padding: 6px 14px; border-radius: 999px; font-size: .93rem; font-weight: 500;
+    }
+
+    footer {
+      margin-top: 72px; background: var(--navy); color: #c8d6e5;
+      text-align: center; padding: 26px 20px; font-size: .92rem;
+    }
+
+    @media (max-width: 800px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding: 60px 20px 64px; }
+      section { padding-top: 48px; }
+      html { scroll-padding-top: 110px; }
+    }
+    @media (max-width: 520px) {
+      .nav-inner { justify-content: center; }
+      nav ul { justify-content: center; }
+      nav a { padding: 6px 9px; font-size: .9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#about">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#home">Yashas Patil O B</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#activities">Projects &amp; Activities</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#goal">Career &amp; Learning Goal</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <p class="eyebrow">3rd Semester B.Tech ISE Student</p>
+      <h1 id="hero-title">Hi, I am Yashas Patil O B</h1>
+      <p class="lead">I am interested in software development, programming, and problem solving. This portfolio shares my learning journey and the work I completed in Activities 1&ndash;6.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#activities">View my activities</a>
+        <a class="btn btn-outline" href="#about">About me</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="card">
+        <p>My name is Yashas Patil O B, and I am a 3rd Semester B.Tech ISE student (Section B). I am interested in software development, programming, and problem solving.</p>
+        <p>I am currently learning C++, Data Structures, DBMS, Object-Oriented Programming, and Web Application Development. Through hands-on activities, I am learning that software development is not only about writing code. It also involves maintaining projects, working with others, documenting progress, and presenting work properly.</p>
+      </div>
+    </section>
+
+    <section id="activities" aria-labelledby="activities-title">
+      <h2 id="activities-title">Projects &amp; Activities</h2>
+      <p class="section-intro">My learning journey so far, through six activities that built my foundation in development tools, GitHub, collaboration, and problem solving.</p>
+      <div class="grid-2">
+        <article class="card activity">
+          <span class="tag">Activity 1</span>
+          <h3>Development Environment Setup</h3>
+          <p>I set up a working C/C++ development environment using VS Code, the C/C++ extension, and MinGW-w64, and verified it with gcc --version. I compiled and ran a Hello World program in C and documented the problems I faced and how I resolved them in my GitHub repository.</p>
+          <a class="link-btn" href="https://github.com/yashaspatil160107/Activity-1-Dev-Environment-Setup" target="_blank" rel="noopener noreferrer">View Activity 1 repository<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+
+        <article class="card activity">
+          <span class="tag">Activity 2</span>
+          <h3>VS Code Extensions and Live Share</h3>
+          <p>I explored VS Code extensions by running Python and Java Hello World programs, formatting code with Prettier, viewing blame annotations with GitLens, and joining a Live Share session where I could see my partner's cursor. I also wrote a comparison of the extensions.</p>
+        </article>
+
+        <article class="card activity">
+          <span class="tag">Activity 3</span>
+          <h3>My First Public GitHub Repository</h3>
+          <p>I created a public GitHub repository with a README.md introduction and built up its history through three or more separate, descriptively named commits, learning the basics of version control.</p>
+        </article>
+
+        <article class="card activity">
+          <span class="tag">Activity 4</span>
+          <h3>Pull Requests and GitHub Pages</h3>
+          <p>I added a Projects section on a separate branch, merged it into main through a pull request, and published the result with GitHub Pages. This showed me how changes move from a branch into the main project.</p>
+        </article>
+
+        <article class="card activity">
+          <span class="tag">Activity 5</span>
+          <h3>Pair Programming and Collaboration Log</h3>
+          <p>I worked with a partner to add a greet() function, credited them in the commit, and verified it with GitLens. I recorded what we built and one thing I learned in a Collaboration Log in the README.</p>
+        </article>
+
+        <article class="card activity">
+          <span class="tag">Activity 6</span>
+          <h3>LeetCode Practice and Portfolio Integration</h3>
+          <p>I built a leetcode-solutions repository organised into topic folders for arrays and strings, basic algorithms, stacks, and linked lists. Each solution is tested locally and documented with its approach and complexity, and a progress tracker records my practice over time.</p>
+          <a class="link-btn" href="https://github.com/yashaspatil160107/leetcode-solutions" target="_blank" rel="noopener noreferrer">View LeetCode repository<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="grid-2" style="margin-top:22px;">
+        <div class="card skill-group">
+          <h3>Technical Skills</h3>
+          <ul class="chips">
+            <li>C Programming</li>
+            <li>C++ Programming</li>
+            <li>Problem Solving</li>
+            <li>Data Structures</li>
+            <li>Object-Oriented Programming</li>
+            <li>DBMS and SQL</li>
+            <li>Git and GitHub</li>
+            <li>Basic Web Application Development</li>
+          </ul>
+        </div>
+        <div class="card skill-group">
+          <h3>Professional Skills</h3>
+          <ul class="chips">
+            <li>Communication</li>
+            <li>Teamwork</li>
+            <li>Collaboration</li>
+            <li>Independent Learning</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="goal" aria-labelledby="goal-title">
+      <h2 id="goal-title">Career &amp; Learning Goal</h2>
+      <div class="card" style="margin-top:22px;">
+        <p>My current goal is to become stronger in programming and problem solving and prepare myself for future software development internships and placement opportunities.</p>
+        <p>I want to continue practising coding, learning Data Structures and C++, building practical projects, and maintaining my work on GitHub.</p>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="card" style="margin-top:22px;">
+        <p>You can view my work and follow my progress on GitHub.</p>
+        <p><a class="btn btn-solid" href="https://github.com/yashaspatil160107" target="_blank" rel="noopener noreferrer">Visit my GitHub profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="margin:0;">Yashas Patil O B &middot; 3rd Semester B.Tech ISE (Section B)</p>
+  </footer>
+
+</body>
+</html>
